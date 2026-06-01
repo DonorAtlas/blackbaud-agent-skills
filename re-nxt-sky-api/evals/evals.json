@@ -1,0 +1,29 @@
+{
+  "skill_name": "blackbaud-re-nxt-sky-api",
+  "evals": [
+    {
+      "id": 0,
+      "name": "gift-entry",
+      "prompt": "We're integrating our event check-in tool with Raiser's Edge NXT. When someone makes a $250 cash donation at the door, I need to record it against an existing constituent (I already have their constituent ID), split 60/40 between our 'Annual Fund' and 'Building Fund'. Write the Python that creates the gift via the SKY API and explain how I get the fund IDs for the split.",
+      "expected_output": "Python that POSTs to /gift/v1/gifts with constituent_id, type Donation, amount {value:250}, a gift_splits array of two splits summing to 250 referencing fund IDs (and optionally campaign/appeal), and a payments array with payment_method Cash. Must explain that funds are referenced by ID resolved from the Fundraising API (GET /fundraising/v1/funds) and that the hierarchy is read-only (no POST /funds). Correct headers and money-as-object.",
+      "files": [],
+      "assertions": []
+    },
+    {
+      "id": 1,
+      "name": "donor-sync",
+      "prompt": "I'm syncing donor records from our Salesforce into RE NXT nightly. For each donor I need to upsert the constituent (match on email, create if missing), then attach a wealth-capacity rating and a custom field holding their assigned development officer's name. Walk me through the SKY API calls in order and show the request bodies.",
+      "expected_output": "Order: GET /constituents/search?search_text={email} first (dedup), then POST or PATCH /constituents, then POST /ratings (category from Rating Categories code table, ISO date), then POST /constituents/customfields using parent_id (NOT constituent_id) with a category from Custom Field Categories. Should mention categories must pre-exist in code tables. Correct field names and date formats.",
+      "files": [],
+      "assertions": []
+    },
+    {
+      "id": 2,
+      "name": "resilient-sync",
+      "prompt": "Write a resilient sync worker in Python that pulls every gift modified in the last 24 hours from the RE NXT SKY API into our data warehouse. It needs to handle OAuth token refresh, pagination, and rate limiting properly since we process a lot of gifts.",
+      "expected_output": "Uses GET /gift/v1/gifts with last_modified filter, paginates by following next_link (ideally noting sort_token for stable sync), sends Authorization Bearer + Bb-Api-Subscription-Key headers, refreshes the access token (60-min expiry) via the refresh_token grant and persists the rotated refresh token, and handles 429 (rate, ~5/sec) and 403 (daily quota) by honoring the Retry-After header with backoff. Should NOT cite wrong limits like 5000/hour or 100/min.",
+      "files": [],
+      "assertions": []
+    }
+  ]
+}

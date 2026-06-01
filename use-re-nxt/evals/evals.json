@@ -1,0 +1,29 @@
+{
+  "skill_name": "use-re-nxt",
+  "evals": [
+    {
+      "id": 0,
+      "name": "record-gift",
+      "prompt": "A donor just mailed in a $500 check for our Annual Fund. Walk me through exactly how to record this gift in the Raiser's Edge NXT web view — which menus, fields, and buttons to click, in order.",
+      "expected_output": "Open the donor's record (or use Add gift from Gifts area/Home), select Add gift, enter Amount 500 and Gift date, leave Gift type one-time, set Payment method to Check, set the gift splits Fund (Annual Fund) and optionally Campaign/Appeal, optionally Change receipt amount, then Save. Should reflect that records are tiles, dialogs end with Save, and ideally that gift posting/visibility isn't instant.",
+      "files": [],
+      "assertions": []
+    },
+    {
+      "id": 1,
+      "name": "export-list",
+      "prompt": "I need a CSV of all constituents who gave more than $1,000 last year, including their email addresses, out of the Raiser's Edge NXT web interface. How do I do that?",
+      "expected_output": "Build a list in the Constituents area (Add > Build a new list), Choose filters for giving > $1,000 in the date range, add email columns via Columns, then Export — and crucially note the export is an asynchronous job whose CSV download arrives via the notification (bell) icon, requires export rights, is CSV-only/capped, and the link expires. Bonus: distinguishes Lists from Query, and notes constituent lists exclude deceased/inactive by default.",
+      "files": [],
+      "assertions": []
+    },
+    {
+      "id": 2,
+      "name": "opportunity-action",
+      "prompt": "One of our gift officers had a lunch meeting with a prospect and now wants to (1) log that meeting and (2) move that prospect's opportunity to the solicitation stage. How does she do both in Raiser's Edge NXT?",
+      "expected_output": "Add action (type meeting) from the constituent or opportunity record, fill summary/date/status, assign to the fundraiser, and link the Opportunity; then on the opportunity use Change status to set the solicitation-stage status with a date/comment. Should use Work Center / record navigation correctly and ideally note Opportunity=Proposal and that you only see your own assigned opportunities.",
+      "files": [],
+      "assertions": []
+    }
+  ]
+}

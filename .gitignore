@@ -1,0 +1,5 @@
+# Development scaffolding from the skill-creator eval loop — not part of any skill
+*-workspace/
+
+# OS / editor noise
+.DS_Store
